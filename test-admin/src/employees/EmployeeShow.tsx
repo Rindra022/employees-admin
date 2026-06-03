@@ -9,6 +9,8 @@ import {
     ListButton,
     EditButton,
 } from 'react-admin';
+import {DepartmentStats} from "../DepartmentStats.tsx";
+import {InternsByManager} from "../interns/InternsByManager.tsx";
 
 const EmployeesShowActions =() =>(
     <TopToolbar>
@@ -25,8 +27,15 @@ export const EmployeeShow = () => (
             <TextField source="nom" />
             <EmailField source="email" />
             <TextField source="department" />
-            <NumberField source="salary" />
+            <NumberField
+                source="salary"
+                label="Salary"
+                options={{ style: 'currency', currency: 'EUR' }}
+            />
             <BooleanField source="active" />
+
+            <DepartmentStats/>
+            <InternsByManager/>
         </SimpleShowLayout>
     </Show>
 );
