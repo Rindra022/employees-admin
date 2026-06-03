@@ -1,55 +1,78 @@
 import {
-    DataTable,
-    EmailField,
-    List,
-    ReferenceField,
-    NumberField,
-    TextField,
-    TextInput,
-    SelectInput,
-    EditButton,
+    BooleanField,
+    Datagrid,
     DeleteButton,
+    EditButton,
+    List,
+    NumberField,
+    ReferenceField,
+    SelectInput,
+    TextField,
+    useCreate,
 } from 'react-admin';
+import { Button } from '@mui/material';
 import {departmentChoices} from "../constants/departements.ts";
 import {renumerationChoices} from "../constants/renumeration.ts";
 
-const internFilter = [
-    <TextInput source="q" label="search" alwaysOn/>,
+const internFilters = [
     <SelectInput
-        source={"department"}
+        key="department"
+        source="department"
         choices={departmentChoices}
-        alwaysOn
     />,
     <SelectInput
         source="paid"
         choices ={renumerationChoices}
         alwaysOn
     />
+];
 
-]
+export const InternList = () => {
+    const [create] = useCreate();
 
-export const InternList = () => (
-    <List filters={internFilter} perPage={5}>
-        <DataTable>
-            <DataTable.Col source="prenom"/>
-            <DataTable.Col source="nom"/>
-            <DataTable.Col source="email" >
-                <EmailField source="email" />
-            </DataTable.Col>
-            <DataTable.Col source="department"/>
-            <DataTable.Col source="salary">
-                <NumberField
-                    source="salary"
-                    options={{style:'currency', currency: 'EUR'}}
-                />
-            </DataTable.Col>
-            <DataTable.Col source="managerId">
-                <ReferenceField source="managerId" reference="employees" />
-                <TextField source="prenom"/>{" "}<TextField source="nom"/>
-            </DataTable.Col>
+    const addIntern = () => {
+        create('interns', {
+            data: {
+                prenom: 'New',
+                nom: 'Intern',
+                managerId: 1,
+                department: 'RH',
+                email: '',
+                salary: 0,
+                paid: false,
+            },
+        });
+    };
 
-            <EditButton/>
-            <DeleteButton/>
-        </DataTable>
-    </List>
-);
+    return (
+        <>
+            <Button onClick={addIntern} variant="outlined">
+                Add intern
+            </Button>
+
+            <List filters={internFilters} perPage={10}>
+                <Datagrid rowClick="show">
+                    <TextField source="prenom" />
+                    <TextField source="nom" />
+                    <TextField source="email" />
+                    <TextField source="department" />
+
+                    <NumberField
+                        source="salary"
+                        options={{ style: 'currency', currency: 'EUR' }}
+                    />
+
+                    <BooleanField source="paid" />
+
+                    <ReferenceField source="managerId" reference="employees">
+                        <TextField source="prenom" />{" "}
+                        <TextField source="nom" />
+                    </ReferenceField>
+
+                    <EditButton />
+                    <DeleteButton />
+                </Datagrid>
+            </List>
+        </>
+    );
+};
