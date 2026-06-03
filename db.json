@@ -1,0 +1,146 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "prenom": "Alice",
+      "nom": "Martine",
+      "email": "alice@company.com",
+      "department": "RH",
+      "salary": 5000,
+      "active": true
+    },
+    {
+      "id": 2,
+      "prenom": "Bob",
+      "nom": "Dupont",
+      "email": "bob@company.com",
+      "department": "Marketing",
+      "salary": 2500,
+      "active": true
+    },
+    {
+      "id": 3,
+      "prenom": "Clara",
+      "nom": "Rakoto",
+      "email": "clara@company.com",
+      "department": "RH",
+      "salary": 4200,
+      "active": true
+    },
+    {
+      "id": 4,
+      "prenom": "David",
+      "nom": "Ranaivo",
+      "email": "david@company.com",
+      "department": "Finance",
+      "salary": 3800,
+      "active": false
+    },
+    {
+      "id": 5,
+      "prenom": "Emma",
+      "nom": "Andrian",
+      "email": "emma@company.com",
+      "department": "RH",
+      "salary": 3100,
+      "active": true
+    },
+    {
+      "id": 6,
+      "prenom": "Fahim",
+      "nom": "Hassan",
+      "email": "fahim@company.com",
+      "department": "Informatique",
+      "salary": 6000,
+      "active": true
+    },
+    {
+      "id": 7,
+      "prenom": "Grace",
+      "nom": "Johnson",
+      "email": "grace@company.com",
+      "department": "Marketing",
+      "salary": 2900,
+      "active": false
+    },
+    {
+      "id": 8,
+      "prenom": "Hery",
+      "nom": "Ratsimbazafy",
+      "email": "hery@company.com",
+      "department": "RH",
+      "salary": 2700,
+      "active": true
+    },
+    {
+      "id": 9,
+      "prenom": "Inès",
+      "nom": "Rakotoarisoa",
+      "email": "ines@company.com",
+      "department": "Finance",
+      "salary": 4500,
+      "active": true
+    },
+    {
+      "id": 10,
+      "prenom": "Julien",
+      "nom": "Morel",
+      "email": "julien@company.com",
+      "department": "Informatique",
+      "salary": 5200,
+      "active": false
+    }
+  ],
+  "interns": [
+    {
+      "id": 1,
+      "prenom": "Lina",
+      "nom": "Rakoto",
+      "email": "lina@company.com",
+      "department": "RH",
+      "salary": 800,
+      "paid": false,
+      "managerId": 1
+    },
+    {
+      "id": 2,
+      "prenom": "Tom",
+      "nom": "Morel",
+      "email": "tom@company.com",
+      "department": "Informatique",
+      "salary": 900,
+      "paid": true,
+      "managerId": 6
+    },
+    {
+      "id": 3,
+      "prenom": "Sara",
+      "nom": "Johnson",
+      "email": "sara@company.com",
+      "department": "Marketing",
+      "salary": 750,
+      "paid": true,
+      "managerId": 2
+    },
+    {
+      "id": 4,
+      "prenom": "Mickael",
+      "nom": "Ranaivo",
+      "email": "mickael@company.com",
+      "department": "Finance",
+      "salary": 850,
+      "paid": false,
+      "managerId": 9
+    },
+    {
+      "id": 5,
+      "prenom": "Aina",
+      "nom": "Andry",
+      "email": "aina@company.com",
+      "department": "RH",
+      "salary": 700,
+      "paid": true,
+      "managerId": 5
+    }
+  ]
+}
