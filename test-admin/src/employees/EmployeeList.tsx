@@ -11,10 +11,10 @@ import {
     DeleteButton,
 } from 'react-admin';
 import {departmentChoices} from "../constants/departements.ts";
+import {QuickStatusToggle} from "../QuickStatusToggle.tsx";
 
 
 
-//q : cherche tout dans chaque colonne
 const employeeFilter = [
     <SearchInput source="q" placeholder="Search.." alwaysOn/>,
     <SelectInput source="department" choices={departmentChoices}/>
@@ -28,14 +28,21 @@ export const EmployeeList = () =>(
         perPage={2}
         pagination={<PostPagination/>}
     >
-        <DataTable rowClick="show">
+        <DataTable rowClick="show" bulkActionButtons={false}>
             <DataTable.Col source="prenom" field={TextField}/>
             <DataTable.Col source="nom" field={TextField}/>
             <DataTable.Col source="email" field={TextField}/>
             <DataTable.Col source="department" field={TextField}/>
-            <DataTable.Col source="salary" field={NumberField}/>
+            <DataTable.Col source="salary">
+                <NumberField
+                    source="salary"
+                    label="Salary"
+                    options={{ style: 'currency', currency: 'EUR' }}
+                />
+            </DataTable.Col>
             <DataTable.Col source="active" field={BooleanField}/>
 
+            <QuickStatusToggle/>
             <EditButton/>
             <DeleteButton/>
         </DataTable>
